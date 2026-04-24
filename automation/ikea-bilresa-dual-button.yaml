@@ -227,6 +227,8 @@ action:
       press_type: "{{ trigger.to_state.attributes.event_type }}"
       button1_max_iterations: !input button1_holding_max_iterations
       button2_max_iterations: !input button2_holding_max_iterations
+      button1_holding_interval: !input button1_holding_interval
+      button2_holding_interval: !input button2_holding_interval
 
   - parallel:
       - repeat:
@@ -240,7 +242,8 @@ action:
           sequence:
             - sequence: !input button1_while_holding
             - delay:
-                seconds: !input button1_holding_interval
+                # Converting to milliseconds ensures the 0.05s is respected
+                milliseconds: "{{ (button1_holding_interval | float * 1000) | int }}"
 
       - repeat:
           while:
@@ -253,7 +256,8 @@ action:
           sequence:
             - sequence: !input button2_while_holding
             - delay:
-                seconds: !input button2_holding_interval
+                # Converting to milliseconds ensures the 0.05s is respected
+                milliseconds: "{{ (button2_holding_interval | float * 1000) | int }}"
 
       - choose:
           # Button 1 Actions
